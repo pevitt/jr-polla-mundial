@@ -1,4 +1,5 @@
 from pathlib import Path
+
 from decouple import config
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -23,6 +24,10 @@ THIRD_PARTY_APPS = [
 
 LOCAL_APPS = [
     "utils",
+    "apps.tournament",
+    "apps.participants",
+    "apps.predictions",
+    "apps.bot",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -72,7 +77,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 LANGUAGE_CODE = "en-us"
-TIME_ZONE = "UTC"
+TIME_ZONE = "America/Bogota"
 USE_I18N = True
 USE_TZ = True
 
@@ -86,3 +91,7 @@ REST_FRAMEWORK = {
 }
 
 TELEGRAM_BOT_TOKEN = config("TELEGRAM_BOT_TOKEN", default="")
+TELEGRAM_WEBHOOK_SECRET = config("TELEGRAM_WEBHOOK_SECRET", default="")
+
+# football-data.org
+FOOTBALL_DATA_API_KEY = config("FOOTBALL_DATA_API_KEY", default="")

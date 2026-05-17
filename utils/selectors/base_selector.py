@@ -1,5 +1,6 @@
 from abc import ABC
 from typing import Any, List, Optional
+
 from django.db import models
 
 

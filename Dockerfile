@@ -1,15 +1,22 @@
-FROM python:3.12-slim
+ARG PYTHON_VERSION=3.12-slim
 
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
+FROM python:${PYTHON_VERSION}
 
-WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE 1
+ENV PYTHONUNBUFFERED 1
+ENV DJANGO_SETTINGS_MODULE=config.settings.production
+
+RUN mkdir -p /code /data
+
+WORKDIR /code
 
 RUN pip install --upgrade pip
 COPY requirements/ requirements/
 RUN pip install -r requirements/production.txt
 
-COPY . .
+COPY . /code
+
+RUN python manage.py collectstatic --noinput
 
 EXPOSE 8000
 

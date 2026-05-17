@@ -1,4 +1,4 @@
-.PHONY: build up down logs shell bash migrate makemigrations test lint superuser
+.PHONY: build up down logs shell bash migrate makemigrations test lint superuser import-matches
 
 build:
 	docker compose build
@@ -32,3 +32,6 @@ lint:
 
 superuser:
 	docker compose exec web python manage.py createsuperuser
+
+import-matches:
+	docker compose exec web python manage.py import_matches

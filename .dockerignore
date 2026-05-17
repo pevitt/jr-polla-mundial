@@ -1,9 +1,4 @@
-__pycache__
-*.pyc
-*.pyo
-.env
-.git
-.pytest_cache
-*.egg-info
-dist/
-.venv/
+fly.toml
+.git/
+*.sqlite3
+.venv
