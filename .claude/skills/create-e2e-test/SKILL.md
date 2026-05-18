@@ -2,6 +2,7 @@
 name: create-e2e-test
 description: Guide for creating end-to-end tests that simulate a complete user flow across multiple endpoints. E2E tests verify that a full business scenario works correctly from start to finish. Trigger when the user says "write e2e tests", "test the full flow", "test the complete scenario", or similar.
 version: 1.0.0
+color: blue
 ---
 
 # Create E2E Test

@@ -2,6 +2,7 @@
 name: create-integration-test
 description: Guide for creating integration tests for API endpoints. Integration tests verify the full HTTP request/response cycle using DRF's APIClient against a real test database. Trigger when the user says "write integration tests", "test the endpoint", "test the API", or similar.
 version: 1.0.0
+color: blue
 ---
 
 # Create Integration Test

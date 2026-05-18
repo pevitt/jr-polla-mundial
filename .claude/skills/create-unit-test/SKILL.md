@@ -2,6 +2,7 @@
 name: create-unit-test
 description: Guide for creating unit tests for services and selectors. Unit tests verify business logic in isolation using pytest-django with a real test database. Trigger when the user says "write unit tests", "add tests for the service", "test this selector", or similar.
 version: 1.0.0
+color: blue
 ---
 
 # Create Unit Test

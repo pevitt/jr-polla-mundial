@@ -2,6 +2,7 @@
 name: create-integration
 description: Guide for creating a third-party integration client inside utils/integrations/. Follows the project's class-based singleton pattern with lazy initialization. Use when adding a new external service integration (AWS S3, Telegram, Stripe, Twilio, or any other provider). Trigger when the user says "add integration with", "integrate with", "create a client for", "connect to", or similar.
 version: 1.0.0
+color: blue
 ---
 
 # Create Integration

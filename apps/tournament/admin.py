@@ -9,13 +9,14 @@ class MatchAdmin(admin.ModelAdmin):
     list_display = [
         "home_team",
         "away_team",
+        "group",
         "stage",
         "match_datetime",
         "status",
         "home_score",
         "away_score",
     ]
-    list_filter = ["status", "stage"]
+    list_filter = ["status", "stage", "group"]
     search_fields = ["home_team", "away_team"]
     readonly_fields = ["id", "created_at", "updated_at"]
     ordering = ["match_datetime"]

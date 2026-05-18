@@ -2,6 +2,7 @@
 name: create-endpoint
 description: Guide for creating API endpoints following the base/portal view pattern. Use when adding a new endpoint, creating a new view, or wiring a URL route. The pattern separates business logic (base view) from authentication (portal view). Trigger when the user says "add an endpoint", "create an API for", "expose X via API", or similar.
 version: 1.0.0
+color: blue
 ---
 
 # Create Endpoint

@@ -17,6 +17,7 @@ class Match(BaseModelUUID):
     away_team_code = models.CharField(max_length=2)
     match_datetime = models.DateTimeField()
     stage = models.CharField(max_length=100)
+    group = models.CharField(max_length=50, blank=True, default="")
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.SCHEDULED)
     home_score = models.IntegerField(null=True, blank=True)
     away_score = models.IntegerField(null=True, blank=True)

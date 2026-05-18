@@ -132,6 +132,7 @@ class FootballDataClient:
             "away_team_code": _TLA_TO_ISO2.get(away_tla, away_tla[:2].upper()),
             "match_datetime": raw["utcDate"],
             "stage": raw.get("stage", ""),
+            "group": raw.get("group") or "",
             "status": _STATUS_MAP.get(raw.get("status", ""), "scheduled"),
             "home_score": score.get("home"),
             "away_score": score.get("away"),

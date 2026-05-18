@@ -10,10 +10,37 @@ class TelegramClient:
         return cls.BASE_URL.format(token=settings.TELEGRAM_BOT_TOKEN, method=method)
 
     @classmethod
-    def send_message(cls, chat_id: str, text: str, parse_mode: str = "HTML") -> dict:
+    def send_message(
+        cls, chat_id: str, text: str, parse_mode: str = "HTML", reply_markup: dict = None
+    ) -> dict:
+        payload = {"chat_id": chat_id, "text": text, "parse_mode": parse_mode}
+        if reply_markup:
+            payload["reply_markup"] = reply_markup
+        response = requests.post(cls._url("sendMessage"), json=payload)
+        response.raise_for_status()
+        return response.json()
+
+    @classmethod
+    def edit_message(
+        cls, chat_id: str, message_id: int, text: str, reply_markup: dict = None
+    ) -> dict:
+        payload = {
+            "chat_id": chat_id,
+            "message_id": message_id,
+            "text": text,
+            "parse_mode": "HTML",
+        }
+        if reply_markup:
+            payload["reply_markup"] = reply_markup
+        response = requests.post(cls._url("editMessageText"), json=payload)
+        response.raise_for_status()
+        return response.json()
+
+    @classmethod
+    def answer_callback_query(cls, callback_query_id: str) -> dict:
         response = requests.post(
-            cls._url("sendMessage"),
-            json={"chat_id": chat_id, "text": text, "parse_mode": parse_mode},
+            cls._url("answerCallbackQuery"),
+            json={"callback_query_id": callback_query_id},
         )
         response.raise_for_status()
         return response.json()
